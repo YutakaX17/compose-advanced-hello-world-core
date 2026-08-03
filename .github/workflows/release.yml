@@ -29,4 +29,4 @@ jobs:
         working-directory: compose-advanced-hello-world-core
         run: |
           test "v$(./gradlew -q properties | sed -n 's/^version: //p')" = "$GITHUB_REF_NAME"
-          ./gradlew --no-daemon check publishAllPublicationsToLocalRepository
+          ./gradlew --no-daemon check assemble publishAllPublicationsToLocalRepository
