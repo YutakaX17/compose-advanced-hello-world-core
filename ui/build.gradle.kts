@@ -27,6 +27,7 @@ kotlin {
 
     sourceSets {
         commonMain.dependencies {
+            api(libs.advanced.hello.world.kmp.core)
             api(libs.compose.runtime)
             api(libs.compose.foundation)
             api(libs.compose.material3)
@@ -50,6 +51,17 @@ compose.resources {
 }
 
 publishing {
+    publications.withType<MavenPublication>().configureEach {
+        pom {
+            licenses {
+                license {
+                    name.set("MIT License")
+                    url.set("https://opensource.org/license/mit")
+                    distribution.set("repo")
+                }
+            }
+        }
+    }
     publications.named<MavenPublication>("kotlinMultiplatform") {
         artifactId = "compose-advanced-hello-world-core"
     }
@@ -83,6 +95,7 @@ signing {
 
 licensee {
     allow("Apache-2.0")
+    allowUrl("https://opensource.org/license/mit")
 }
 
 dependencyAnalysis {
@@ -96,6 +109,7 @@ dependencyAnalysis {
             exclude("org.jetbrains.compose.hot-reload:hot-reload-runtime-api")
         }
         onUsedTransitiveDependencies {
+            exclude("io.github.yutakax17.advancedhelloworld:core-android")
             exclude("androidx.compose.foundation:foundation-layout")
             exclude("androidx.compose.foundation:foundation")
             exclude("androidx.compose.material3:material3")

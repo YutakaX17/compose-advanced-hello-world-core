@@ -11,6 +11,7 @@ dependencyResolutionManagement {
         maven {
             url = uri("../ui/build/repo")
         }
+        mavenLocal()
         mavenCentral()
         google()
     }
