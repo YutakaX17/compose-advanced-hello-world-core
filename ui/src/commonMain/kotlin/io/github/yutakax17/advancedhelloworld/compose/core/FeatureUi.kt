@@ -1,7 +1,8 @@
 package io.github.yutakax17.advancedhelloworld.compose.core
 
 import androidx.compose.runtime.Composable
-import io.github.yutakax17.advancedhelloworld.core.MOBILE_MODULE_CONTRACT_VERSION
+
+public const val FEATURE_UI_CONTRACT_VERSION: Int = 1
 
 public data class FeatureDestination(
     public val route: String,
@@ -17,13 +18,13 @@ public data class FeatureDestination(
 public data class FeatureUi(
     public val id: String,
     public val destinations: List<FeatureDestination>,
-    public val contractVersion: Int = MOBILE_MODULE_CONTRACT_VERSION,
+    public val contractVersion: Int = FEATURE_UI_CONTRACT_VERSION,
 ) {
     init {
         require(id.matches(Regex("^[a-z][a-z0-9-]*$"))) {
             "feature id must use lower-case letters, digits, and hyphens"
         }
-        require(contractVersion == MOBILE_MODULE_CONTRACT_VERSION) {
+        require(contractVersion == FEATURE_UI_CONTRACT_VERSION) {
             "unsupported feature UI contract: $contractVersion"
         }
         require(destinations.map(FeatureDestination::route).distinct().size == destinations.size) {
