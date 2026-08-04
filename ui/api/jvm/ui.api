@@ -125,3 +125,4 @@ public final class io/github/yutakax17/advancedhelloworld/compose/core/resources
 	public static final fun getPending (Lio/github/yutakax17/advancedhelloworld/compose/core/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getRetry (Lio/github/yutakax17/advancedhelloworld/compose/core/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 }
+
