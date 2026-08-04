@@ -3,8 +3,9 @@
 Shared Compose Multiplatform application shell, design foundation, and feature
 UI contracts for Advanced Hello World.
 
-It depends on `kmp-advanced-hello-world-core` and contains no feature-specific
-screens, networking, persistence, or Android entry point.
+It contains no feature-specific screens, domain contracts, networking,
+persistence, or Android entry point. Feature packages depend on this UI
+foundation and `kmp-advanced-hello-world-core` independently.
 
 The published API includes:
 
@@ -15,16 +16,14 @@ The published API includes:
 
 ## Build
 
-For sibling-source development, clone `kmp-advanced-hello-world-core` beside
-this repository and opt in to composite substitution:
+Run:
 
 ```bash
-./gradlew -PuseLocalKmpCore=true check
-./gradlew -PuseLocalKmpCore=true publishAllPublicationsToLocalRepository
+./gradlew check
+./gradlew publishAllPublicationsToLocalRepository
 ```
 
-Composite substitution is never enabled by default and is not used by release
-automation. Production consumers resolve the immutable GitHub Packages version:
+Production consumers resolve the immutable GitHub Packages version:
 
 ```kotlin
 repositories {

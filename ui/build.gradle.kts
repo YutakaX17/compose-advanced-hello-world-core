@@ -27,11 +27,6 @@ kotlin {
 
     sourceSets {
         commonMain.dependencies {
-            api(
-                "io.github.yutakax17.advancedhelloworld:" +
-                    "kmp-advanced-hello-world-core:" +
-                    providers.gradleProperty("kmpCoreVersion").getOrElse("0.1.0-SNAPSHOT"),
-            )
             api(libs.compose.runtime)
             api(libs.compose.foundation)
             api(libs.compose.material3)
@@ -88,7 +83,6 @@ signing {
 
 licensee {
     allow("Apache-2.0")
-    allowUrl("https://opensource.org/license/mit")
 }
 
 dependencyAnalysis {
