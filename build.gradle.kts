@@ -22,7 +22,7 @@ version = providers.gradleProperty("releaseVersion").getOrElse("0.1.0-SNAPSHOT")
 spotless {
     kotlin {
         target("**/*.kt")
-        targetExclude("**/build/**")
+        targetExclude("**/build/**", "immutable-kmp-core/**")
         ktlint().editorConfigOverride(
             mapOf(
                 "ktlint_function_naming_ignore_when_annotated_with" to "Composable",
@@ -31,7 +31,7 @@ spotless {
     }
     kotlinGradle {
         target("**/*.gradle.kts")
-        targetExclude("**/build/**")
+        targetExclude("**/build/**", "immutable-kmp-core/**")
         ktlint()
     }
     format("misc") {
@@ -53,6 +53,10 @@ dependencyCheck {
     formats = listOf("HTML", "SARIF")
     suppressionFile = "config/dependency-check-suppressions.xml"
     nvd.apiKey = providers.environmentVariable("NVD_API_KEY").orNull
+    nvd.delay = 6_000
+    nvd.resultsPerPage = 2_000
+    nvd.maxRetryCount = 10
+    nvd.validForHours = 4
 }
 
 dependencyAnalysis {
